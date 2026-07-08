@@ -2044,6 +2044,21 @@ namespace MR
             return;
           }
 
+          if (opt.opt->is ("background-color")) {
+            vector<default_type> values = parse_floats (opt[0]);
+            if (values.size() != 3)
+              throw Exception ("must provide exactly three comma-separated values to the -background-color option");
+            const default_type max_value = std::max ({ values[0], values[1], values[2] });
+            if (std::min ({ values[0], values[1], values[2] }) < 0.0 || max_value > 255)
+              throw Exception ("values provided to -background-color option must be either between 0.0 and 1.0, or between 0 and 255");
+            const float multiplier = max_value <= 1.0 ? 1.0f : 1.0f / 255.0f;
+            background_colour[0] = multiplier * values[0];
+            background_colour[1] = multiplier * values[1];
+            background_colour[2] = multiplier * values[2];
+            glarea->update();
+            return;
+          }
+
           if (opt.opt->is ("position")) {
             vector<int> pos = parse_ints<int> (opt[0]);
             if (pos.size() != 2)
@@ -2218,6 +2233,10 @@ namespace MR
 
           + Option ("intensity_range", "Set the image intensity range to that specified.").allow_multiple()
           +   Argument ("min,max").type_sequence_float()
+
+          + Option ("background-color", "Set the background colour of the main image window, "
+              "as three comma-separated values, either between 0.0 and 1.0, or between 0 and 255.").allow_multiple()
+          +   Argument ("R,G,B").type_sequence_float()
 
           + OptionGroup ("Window management options")
 

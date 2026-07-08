@@ -78,6 +78,8 @@ View options
 
 -  **-intensity_range min,max** *(multiple uses permitted)* Set the image intensity range to that specified.
 
+-  **-background-color R,G,B** *(multiple uses permitted)* Set the background colour of the main image window, as three comma-separated values, either between 0.0 and 1.0, or between 0 and 255.
+
 Window management options
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
